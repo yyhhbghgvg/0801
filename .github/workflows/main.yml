@@ -1,4 +1,4 @@
-name: sixh720
+name: sixh720-12
 on: [push, workflow_dispatch]
 jobs:
   build:
