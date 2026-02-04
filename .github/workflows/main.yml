@@ -1,5 +1,8 @@
-name: sixh720-12
-on: [push, workflow_dispatch]
+name: sixhour-一次性
+on:
+  schedule:
+    - cron: '0 23 * * 3'  # 每周一（UTC时间周日23点）
+  workflow_dispatch:  # 允许手动触发
 jobs:
   build:
     runs-on: windows-latest
@@ -14,12 +17,9 @@ jobs:
       run: Expand-Archive ngrok.zip
 
     - name: Auth ngrok
-      run: .\ngrok\ngrok.exe authtoken $Env:NGROK_AUTH_TOKEN
-      env:
-        NGROK_AUTH_TOKEN: ${{ secrets.NGROK_AUTH_TOKEN }}
-
+      run: .\ngrok\ngrok.exe authtoken 2hIMGxVvHQCHBWa4FaOpyVAN3Iw_72YUJGNqhU1Z3CNg6Ekcd
     - name: Enable TS
-      run: Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server'-name "fDenyTSConnections" -Value 0
+      run: Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -Value 0
 
     - name: Enable RDP
       run: Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
